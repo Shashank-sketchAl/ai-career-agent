@@ -16,7 +16,7 @@ class JobAnalysis(BaseModel):
 
 
 client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
+    api_key=os.getenv("GEMINI_API_KEY"), http_options={"retry_options": {"attempts": 5}}
 )
 
 
