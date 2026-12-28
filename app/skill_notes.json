@@ -1,0 +1,7 @@
+[
+  {"skill": "RAG", "note": "Learn chunking, embeddings, retrieval and grounded generation. Practice: answer questions from your own notes and show which note was used.", "link": "https://ai.google.dev/gemini-api/docs/embeddings"},
+  {"skill": "SQL", "note": "Learn SELECT, WHERE, JOIN, GROUP BY and subqueries. Practice: design two related tables and write ten queries.", "link": "https://www.postgresql.org/docs/current/tutorial.html"},
+  {"skill": "Docker", "note": "Learn images, containers, Dockerfile and ports. Practice: run a FastAPI app in a container.", "link": "https://docs.docker.com/get-started/"},
+  {"skill": "LangChain", "note": "Learn models, prompts, retrievers and chains. Practice: rebuild a small retrieval flow you first wrote by hand.", "link": "https://docs.langchain.com/"},
+  {"skill": "PyTorch", "note": "Learn tensors, autograd, datasets and the training loop. Practice: train a small image classifier.", "link": "https://docs.pytorch.org/tutorials/"}
+]

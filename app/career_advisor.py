@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
+from retriever import retrieve_notes
+
 
 # ============================================================
 # ENVIRONMENT & GEMINI CLIENT
@@ -90,6 +92,12 @@ def generate_career_roadmap(
     ]
 
 
+    notes = retrieve_notes([
+        item["job_skill"]
+        for item in high_priority + medium_priority
+    ])
+
+
     # ========================================================
     # AI PROMPT
     # ========================================================
@@ -169,6 +177,16 @@ SCORE BREAKDOWN
 ========================================================
 
 {json.dumps(score_breakdown, indent=2)}
+
+
+========================================================
+STUDY NOTES (RETRIEVED)
+========================================================
+
+{json.dumps(notes, indent=2)}
+
+Use these notes for the learning roadmap where they are
+relevant. Do not make up resource links.
 
 
 ========================================================
@@ -330,7 +348,7 @@ Additional rules:
     # ========================================================
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json"
@@ -344,7 +362,14 @@ Additional rules:
 
     response_text = response.text.strip()
 
-    return json.loads(
+    roadmap = json.loads(
         response_text
     )
+
+    roadmap["sources"] = [
+        {"skill": n["skill"], "link": n["link"]}
+        for n in notes
+    ]
+
+    return roadmap
     
