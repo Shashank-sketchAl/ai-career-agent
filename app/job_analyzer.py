@@ -38,7 +38,7 @@ Good to have:
 
 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash-lite",
     contents=f"""
 Analyze this job description and extract the information
 according to the required structure.

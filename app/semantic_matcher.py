@@ -697,19 +697,10 @@ def match_skills(
         # DETERMINE STATUS
         # ====================================================
 
-        if best_score >= threshold:
-
-            status = "MATCH"
-
-        elif best_score >= partial_threshold:
-
-            status = "PARTIAL"
-
-        else:
-
-            status = "MISSING"
-
-            best_resume_skill = None
+        # Similar is not the same skill: only exact
+        # or alias matches (handled above) count.
+        status = "MISSING"
+        best_resume_skill = None
 
 
         # ====================================================

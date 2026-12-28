@@ -40,7 +40,7 @@ Resume:
 """
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json"
@@ -49,7 +49,5 @@ Resume:
 
     response_text = response.text.strip()
 
-    print("\n===== GEMINI RAW RESPONSE =====\n")
-    print(response_text)
 
     return json.loads(response_text)
