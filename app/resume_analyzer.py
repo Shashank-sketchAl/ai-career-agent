@@ -49,7 +49,5 @@ Resume:
 
     response_text = response.text.strip()
 
-    print("\n===== GEMINI RAW RESPONSE =====\n")
-    print(response_text)
 
     return json.loads(response_text)
