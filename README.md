@@ -14,9 +14,7 @@ Upload your resume, paste a job description, and see how well you match, which s
 
 ![Dashboard with match score](overview.png)
 
-![Score breakdown and priority skills](score-breakdown.png)
 
-![Learning roadmap](roadmap.png)
 
 ## Features
 
