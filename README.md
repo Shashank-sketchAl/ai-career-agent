@@ -10,10 +10,13 @@ Upload your resume, paste a job description, and see how well you match, which s
 
 *Results show sample data.*
 
-![Landing page](docs/landing.png)
-![Dashboard with match score](docs/overview.png)
-![Score breakdown and priority skills](docs/score-breakdown.png)
-![Learning roadmap](docs/roadmap.png)
+![Landing page](landing.png)
+
+![Dashboard with match score](overview.png)
+
+![Score breakdown and priority skills](score-breakdown.png)
+
+![Learning roadmap](roadmap.png)
 
 ## Features
 
