@@ -1,60 +1,52 @@
 # AI Career Agent
 
-An AI-powered career intelligence system that analyzes a candidate's resume against a target job description, identifies skill gaps, calculates job compatibility, prioritizes missing skills, and generates a personalized career improvement roadmap.
+Upload your resume, paste a job description, and see how well you match, which skills you're missing and what to learn next.
 
----
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?logo=googlegemini&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 
-## 1. Project Overview
+## Screenshots
 
-AI Career Agent is designed to help students and job seekers understand how well their current profile matches a target job role.
+*Results show sample data.*
 
-The system combines:
+![Landing page](docs/landing.png)
+![Dashboard with match score](docs/overview.png)
+![Score breakdown and priority skills](docs/score-breakdown.png)
+![Learning roadmap](docs/roadmap.png)
 
-- Resume text extraction
-- Generative AI
-- Structured resume analysis
-- Job requirement extraction
-- Semantic skill matching
-- Skill gap analysis
-- Skill priority classification
-- Weighted compatibility scoring
-- AI-generated career roadmap
+## Features
 
-Instead of simply comparing keywords, the system uses semantic similarity to identify relationships between skills while applying technology-specific safeguards to reduce incorrect matches.
+- Match score for technical skills and tools
+- Matched and missing skills (exact names and known aliases)
+- Learning roadmap, project idea and next steps from Google Gemini
 
----
+## Run it locally
 
-# 2. Main Workflow
+You need Python 3.10+, Node.js 20.19+ or 22.12+, and a [Gemini API key](https://aistudio.google.com/apikey).
 
-```text
-                 Resume PDF
-                     │
-                     ▼
-             Resume Text Extraction
-                     │
-                     ▼
-             Resume AI Analysis
-                     │
-                     ▼
-Job Description ──► Job Requirement Analysis
-                     │
-                     ▼
-              Semantic Skill Matching
-                     │
-                     ▼
-                Skill Gap Analysis
-                     │
-                     ▼
-               Priority Engine
-                     │
-                     ▼
-              Match Score Engine
-                     │
-                     ▼
-              AI Career Advisor
-                     │
-                     ▼
-            Personalized Roadmap
-                     │
-                     ▼
-              React Dashboard
+**Backend**
+
+```bash
+git clone https://github.com/Shashank-sketchAl/ai-career-agent.git
+cd ai-career-agent
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env            # then add your Gemini key to .env
+cd app
+uvicorn api:app --reload
+```
+
+**Frontend** (second terminal, from the project folder)
+
+```bash
+cd frontend
+echo "VITE_API_BASE_URL=http://127.0.0.1:8000" > .env.local
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`.
+
+> Your resume text is sent to Google's Gemini API. The score is a study guide, not a hiring prediction.
